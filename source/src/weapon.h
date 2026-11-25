@@ -147,6 +147,24 @@ struct assaultrifle : gun
     bool selectable();
 };
 
+struct ak47 : gun
+{
+    ak47(playerent *owner);
+    int dynspread();
+    float dynrecoil();
+    bool selectable();
+};
+
+struct ar15 : gun
+{
+    ar15(playerent *owner);
+    int dynspread();
+    float dynrecoil();
+    bool selectable();
+
+    void renderhudmodel();
+};
+
 struct pistol : gun
 {
     pistol(playerent *owner);

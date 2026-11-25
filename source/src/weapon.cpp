@@ -1051,7 +1051,7 @@ void weapon::renderhudmodel(int lastaction, int index)
     weaponmove wm;
     if(!intermission || !ispaused) wm.calcmove(unitv, lastaction, p);
 
-    if(p->scoping && (type == GUN_ASSAULT || type == GUN_CARBINE || type == GUN_SUBGUN))
+    if(p->scoping && (type == GUN_ASSAULT || type == GUN_AK47 || type == GUN_CARBINE || type == GUN_SUBGUN))
     {
         float yaw = RAD*(p->yaw-90);
 
@@ -1092,6 +1092,8 @@ void weapon::equipplayer(playerent *pl)
 {
     if(!pl) return;
     pl->weapons[GUN_ASSAULT] = new assaultrifle(pl);
+    pl->weapons[GUN_AK47] = new ak47(pl);
+    pl->weapons[GUN_AR15] = new ar15(pl);
     pl->weapons[GUN_GRENADE] = new grenades(pl);
     pl->weapons[GUN_KNIFE] = new knife(pl);
     pl->weapons[GUN_PISTOL] = new pistol(pl);
@@ -1385,7 +1387,7 @@ gun::gun(playerent *owner, int type) : weapon(owner, type), scoped(false), scope
 
 bool gun::canscope() const
 {
-    return type == GUN_SNIPER || type == GUN_ASSAULT || type == GUN_CARBINE || type == GUN_SUBGUN;
+    return type == GUN_SNIPER || type == GUN_ASSAULT || type == GUN_AK47 || type == GUN_AR15 || type == GUN_CARBINE || type == GUN_SUBGUN;
 }
 
 int gun::scopefov() const
@@ -1394,6 +1396,8 @@ int gun::scopefov() const
     {
         case GUN_SNIPER: return 50;
         case GUN_ASSAULT: return 65;
+        case GUN_AK47: return 65;
+        case GUN_AR15: return 65;
         case GUN_CARBINE: return 65;
         case GUN_SUBGUN: return 70;
         default: return owner->scopefov;
@@ -1505,8 +1509,8 @@ void gun::renderaimhelp(bool teamwarning)
     {
         if(scoped || teamwarning)
         {
-            if(type == GUN_SNIPER) drawscope();
-            drawcrosshair(owner, teamwarning ? CROSSHAIR_TEAMMATE : (scoped && type == GUN_SNIPER ? CROSSHAIR_SCOPE : type), NULL, scoped ? 30.0f : -1.0f);
+            if(scoped && (type == GUN_SNIPER || type == GUN_AR15)) drawscope();
+            drawcrosshair(owner, teamwarning ? CROSSHAIR_TEAMMATE : (scoped && (type == GUN_SNIPER || type == GUN_AR15) ? CROSSHAIR_SCOPE : type == GUN_AK47 ? GUN_ASSAULT : type), NULL, scoped ? 30.0f : -1.0f);
         }
         else drawcrosshair(owner, type);
     }
@@ -1608,6 +1612,24 @@ assaultrifle::assaultrifle(playerent *owner) : gun(owner, GUN_ASSAULT) {}
 int assaultrifle::dynspread() { return shots > 2 ? 55 : ( info.spread + ( shots > 0 ? ( shots == 1 ? 5 : 15 ) : 0 ) ); }
 float assaultrifle::dynrecoil() { return info.recoil + (rnd(8)*-0.01f); }
 bool assaultrifle::selectable() { return weapon::selectable() && !m_noprimary && this == owner->primweap; }
+
+// ak47
+
+ak47::ak47(playerent *owner) : gun(owner, GUN_AK47) {}
+
+int ak47::dynspread() { return shots > 2 ? 65 : ( info.spread + ( shots > 0 ? ( shots == 1 ? 8 : 20 ) : 0 ) ); }
+float ak47::dynrecoil() { return info.recoil + (rnd(10)*-0.01f); }
+bool ak47::selectable() { return weapon::selectable() && !m_noprimary && this == owner->primweap; }
+
+// ar15
+
+ar15::ar15(playerent *owner) : gun(owner, GUN_AR15) {}
+
+int ar15::dynspread() { return shots > 2 ? 40 : ( info.spread + ( shots > 0 ? ( shots == 1 ? 3 : 8 ) : 0 ) ); }
+float ar15::dynrecoil() { return info.recoil + (rnd(5)*-0.01f); }
+bool ar15::selectable() { return weapon::selectable() && !m_noprimary && this == owner->primweap; }
+
+void ar15::renderhudmodel() { if(!scoped) weapon::renderhudmodel(); }
 
 // pistol
 
@@ -1720,6 +1742,8 @@ void setscope(bool enable)
     {
         case GUN_SNIPER:
         case GUN_ASSAULT:
+        case GUN_AK47:
+        case GUN_AR15:
         case GUN_CARBINE:
         case GUN_SUBGUN:
             g = (gun *)player1->weaponsel;
