@@ -528,6 +528,7 @@ SVARFP(nextprimary, guns[GUN_ASSAULT].modelname,
         case GUN_ASSAULT:
         case GUN_AK47:
         case GUN_AR15:
+        case GUN_M4:
             player1->setnextprimary(n);
             addmsg(SV_PRIMARYWEAP, "ri", player1->nextprimweap->type);
             nextprimary = exchangestr(nextprimary, gunnames[player1->nextprimweap->type]);

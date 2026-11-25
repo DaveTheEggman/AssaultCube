@@ -513,6 +513,7 @@ itemstat ammostats[NUMGUNS] =
     {100,  0, 100,  S_ITEMAKIMBO},   // akimbo
     { 30, 60, 60,   S_ITEMAMMO  },   // ak47
     { 30, 60, 60,   S_ITEMAMMO  },   // ar15
+    { 14, 28,  21,  S_ITEMAMMO  },   // m4
 };
 
 itemstat powerupstats[I_ARMOUR-I_HEALTH+1] =
@@ -541,6 +542,7 @@ guninfo guns[NUMGUNS] =
     { "pistol",  "Akimbo",       S_PISTOL,  S_RAKIMBO,  1400,   80,     18,   0,     0,   0, 50,   10,   20,   6,  5,   4,  15,   25,   115,  1,   true  },
     { "ak47",    "AK-47",        S_ASSAULT, S_RASSAULT, 2000,   100,    24,   0,     0,   0, 22,    4,   30,   2,  3,   4,  30,   55,   125,  1,   true  },
     { "ar15",    "AR-15",        S_ASSAULT, S_RASSAULT, 1700,   85,     27,   0,     0,   0, 12,    2,   30,   2,  2,   3,  20,   45,   125,  1,   true  },
+    { "m4",      "M4 Shotgun",   S_SHOTGUN, S_RSHOTGUN, 2100,   400,    1,    0,     0,   0,  8,   25,    5,   7,  8,   8, 140,  140,   125,  1,   false },
 };
 
 const char *gunnames[NUMGUNS + 1];
@@ -552,8 +554,8 @@ const char *rolenames[CR_NUM + 1] = { "unarmed", "master", "admin", "owner", "" 
 
 const char *killmessages[2][NUMGUNS] =
 {
-    { "",        "busted", "picked off", "peppered",   "sprayed", "punctured", "shredded", "",       "busted", "riddled", "riddled" },
-    { "slashed", "",       "",           "splattered", "",        "headshot",  "",         "gibbed", "",      "riddled", "riddled" }
+    { "",        "busted", "picked off", "peppered",   "sprayed", "punctured", "shredded", "",       "busted", "riddled", "riddled", "peppered" },
+    { "slashed", "",       "",           "splattered", "",        "headshot",  "",         "gibbed", "",      "riddled", "riddled", "splattered" }
 };
 
 #define C(x) (1<<(SC_##x))

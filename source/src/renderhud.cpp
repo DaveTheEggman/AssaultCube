@@ -345,7 +345,9 @@ void drawequipicons(playerent *p)
     // weapons
     int c = p->weaponsel->type != GUN_GRENADE ? p->weaponsel->type : getprevweaponsel(p), r = 0;
     if(c==GUN_AKIMBO) c = GUN_PISTOL; // same icon for akimb & pistol
+    // TODO: Add dedicated icons for AK-47, AR-15 & M-4
     if(c==GUN_AK47 || c==GUN_AR15) c = GUN_ASSAULT; // same icon for AK-47, AR15 & assault rifle
+    if(c==GUN_M4) c = GUN_SHOTGUN; // same icon for the M4 shotgun & the normal one
 
     if(c>3) { c -= 4; r = 1; }
 

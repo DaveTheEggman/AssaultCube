@@ -22,7 +22,7 @@ extern void spawnstate(playerent *d);
 void CACBot::Spawn()
 {
     // Init all bot variabeles
-    static const int primaryweapons[] = { GUN_CARBINE, GUN_SHOTGUN, GUN_SUBGUN, GUN_SNIPER, GUN_ASSAULT, GUN_AK47, GUN_AR15 };
+    static const int primaryweapons[] = { GUN_CARBINE, GUN_SHOTGUN, GUN_SUBGUN, GUN_SNIPER, GUN_ASSAULT, GUN_AK47, GUN_AR15, GUN_M4 };
     m_pMyEnt->nextprimary = primaryweapons[rnd(sizeof(primaryweapons) / sizeof(primaryweapons[0]))];
     m_pMyEnt->targetyaw = m_pMyEnt->targetpitch = 0.0f;
     m_pMyEnt->pBot = this;

@@ -783,7 +783,7 @@ void raydamage(vec &from, vec &to, playerent *d)
     float distsquared, hitdistsquared = 0.0f;
     bool hit = false;
     int rayscount = 0, hitscount = 0;
-    if(d->weaponsel->type==GUN_SHOTGUN)
+    if(d->weaponsel->type==GUN_SHOTGUN || d->weaponsel->type==GUN_M4)
     {
         playerent *hits[3*SGRAYS];
         loopk(3)
@@ -885,7 +885,7 @@ void r_accuracy(int h)
         int x_offset = 2 * HUDPOS_X_BOTTOMLEFT, y_offset = 2 * (h - 1.75 * FONTH);
         string line;
         float acc = accuracym[i].shots ? 100.0 * accuracym[i].hits / (float)accuracym[i].shots : 0;
-        if(i == GUN_GRENADE || i == GUN_SHOTGUN)
+        if(i == GUN_GRENADE || i == GUN_SHOTGUN || i == GUN_M4)
         {
             formatstring(line)("\f5%5.1f%% (%.1f/%d): \f0%s", acc, accuracym[i].hits, accuracym[i].shots, weapstr(i));
         }
@@ -905,7 +905,7 @@ void accuracyinfo()
     {
         float acc = 100.0 * accuracym[i].hits / (float)accuracym[i].shots;
         string line;
-        if(i == GUN_GRENADE || i == GUN_SHOTGUN)
+        if(i == GUN_GRENADE || i == GUN_SHOTGUN || i == GUN_M4)
         {
             formatstring(line)("\f0%-10s\t\f5 %.1f%% (%.1f/%d)", weapstr(i), acc, accuracym[i].hits, accuracym[i].shots);
         }
@@ -1099,6 +1099,7 @@ void weapon::equipplayer(playerent *pl)
     pl->weapons[GUN_PISTOL] = new pistol(pl);
     pl->weapons[GUN_CARBINE] = new carbine(pl);
     pl->weapons[GUN_SHOTGUN] = new shotgun(pl);
+    pl->weapons[GUN_M4] = new m4shotgun(pl);
     pl->weapons[GUN_SNIPER] = new sniperrifle(pl);
     pl->weapons[GUN_SUBGUN] = new subgun(pl);
     pl->weapons[GUN_AKIMBO] = new akimbo(pl);
@@ -1544,6 +1545,32 @@ void shotgun::attackfx(const vec &from, const vec &to, int millis)
 
 bool shotgun::selectable() { return weapon::selectable() && !m_noprimary && this == owner->primweap; }
 
+// m4
+
+m4shotgun::m4shotgun(playerent *owner) : gun(owner, GUN_M4) {}
+
+void m4shotgun::attackphysics(vec &from, vec &to)
+{
+    createrays(from, to);
+    gun::attackphysics(from, to);
+}
+
+bool m4shotgun::attack(vec &targ)
+{
+    return gun::attack(targ);
+}
+
+void m4shotgun::attackfx(const vec &from, const vec &to, int millis)
+{
+    loopi(SGRAYS) particle_splash(PART_SPARK, 5, 200, sgr[i].rv);
+
+    if(addbullethole(owner, from, to))
+        loopk(3) loopi(3) addbullethole(owner, from, sgr[k*SGRAYS+i*SGRAYS/3].rv, 0, false);
+    adddynlight(owner, from, 4, 100, 50, 96, 80, 64);
+    attacksound();
+}
+
+bool m4shotgun::selectable() { return weapon::selectable() && !m_noprimary && this == owner->primweap; }
 
 // subgun
 

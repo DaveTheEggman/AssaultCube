@@ -53,13 +53,13 @@ void processevent(client *c, shotevent &e)
 //         int(e.from[0]*DMF), int(e.from[1]*DMF), int(e.from[2]*DMF),
         int(e.to[0]*DMF), int(e.to[1]*DMF), int(e.to[2]*DMF),
         c->clientnum);
-    gs.shotdamage += guns[e.gun].damage*(e.gun==GUN_SHOTGUN ? SGMAXDMGLOC : 1); // 2011jan17:ft: so accuracy stays correct, since SNIPER:headshot also "exceeds expectations" we use SGMAXDMGLOC instead of SGMAXDMGABS!
+    gs.shotdamage += guns[e.gun].damage*((e.gun == GUN_SHOTGUN || e.gun == GUN_M4) ? SGMAXDMGLOC : 1); // 2011jan17:ft: so accuracy stays correct, since SNIPER:headshot also "exceeds expectations" we use SGMAXDMGLOC instead of SGMAXDMGABS!
     switch(e.gun)
     {
         case GUN_GRENADE: gs.grenades.add(e.id); break;
         default:
         {
-            int totalrays = 0, maxrays = e.gun==GUN_SHOTGUN ? 3*SGRAYS: 1;
+            int totalrays = 0, maxrays = (e.gun == GUN_SHOTGUN || e.gun == GUN_M4) ? 3*SGRAYS : 1;
             int tothits_c = 0, tothits_m = 0, tothits_o = 0; // sgrays
             for(int i = 1; i<c->events.length() && c->events[i].type==GE_HIT; i++)
             {
@@ -70,7 +70,7 @@ void processevent(client *c, shotevent &e)
 
                 int rays = 1, damage = 0;
                 bool gib = false;
-                if(e.gun == GUN_SHOTGUN)
+                if(e.gun == GUN_SHOTGUN || e.gun == GUN_M4)
                 {
                     int bonusdist = h.info&0xFF;
                     int numhits_c = (h.info & 0x0000FF00) >> 8, numhits_m = (h.info & 0x00FF0000) >> 16, numhits_o = (h.info & 0xFF000000) >> 24;

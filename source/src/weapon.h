@@ -138,6 +138,14 @@ struct shotgun : gun
     bool selectable();
 };
 
+struct m4shotgun : gun
+{
+    m4shotgun(playerent *owner);
+    void attackphysics(vec &from, vec &to);
+    bool attack(vec &targ);
+    void attackfx(const vec &from, const vec &to, int millis);
+    bool selectable();
+};
 
 struct assaultrifle : gun
 {

@@ -667,7 +667,7 @@ void parsemessages(int cn, playerent *d, ucharbuf &p, bool demo = false)
                 playerent *s = getclient(scn);
                 if(!s || !valid_weapon(gun)) break;
                 loopk(3) from[k] = s->o.v[k];
-                if(gun==GUN_SHOTGUN) createrays(from, to);
+                if(gun == GUN_SHOTGUN || gun == GUN_M4) createrays(from, to);
                 s->lastaction = lastmillis;
                 s->weaponchanging = 0;
                 s->mag[gun]--;
